@@ -24,7 +24,7 @@ SOFTWARE.
 
 --- Modifications ---
 
-Copyright (c) 2026 Marco McFarren
+Copyright (c) 2026 Marco McFarren (github.com/Po1o85718)
 
 Modifications to the original work include:
   - Tailscale tunnel mode (Tunnel.startTailscale method)

@@ -103,4 +103,5 @@ Extensions panel → ··· menu → Install from VSIX
 
 **Original extension by [hasugoii](https://open-vsx.org/namespace/hasugoii)** · Part of the Antigravity Extensions family
 
-**This fork maintained by [marco-mcfarren](https://github.com/marco-mcfarren)** · Adds Tailscale tunnel mode
+**This fork maintained by [Po1o85718](https://github.com/Po1o85718)** · Adds Tailscale tunnel mode
+
