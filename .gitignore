@@ -1,0 +1,12 @@
+# Dependencies — run `npm install` in dist/proxy/ to restore
+dist/proxy/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+
+# VSIX build artifacts
+*.vsix

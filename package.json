@@ -1,0 +1,98 @@
+{
+    "name": "antigravity-remote-control",
+    "displayName": "Antigravity Remote Control",
+    "description": "Remote control Antigravity IDE from your phone. 1-click tunnel, QR code, real-time chat.",
+    "version": "3.1.3",
+    "publisher": "hasugoii",
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Other",
+        "Machine Learning"
+    ],
+    "keywords": [
+        "remote control",
+        "vibe coding",
+        "mobile coding",
+        "AI agent",
+        "cloudflare tunnel",
+        "remote development",
+        "antigravity",
+        "porta"
+    ],
+    "icon": "media/icon.png",
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "remote-control.toggle",
+                "title": "Remote Control: Toggle ON/OFF"
+            },
+            {
+                "command": "remote-control.showQR",
+                "title": "Remote Control: Show QR Code"
+            },
+            {
+                "command": "remote-control.copyUrl",
+                "title": "Remote Control: Copy URL"
+            },
+            {
+                "command": "remote-control.openSettings",
+                "title": "Remote Control: Open Settings"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "remote-control.toggle",
+                "key": "ctrl+shift+r",
+                "mac": "cmd+shift+r"
+            }
+        ],
+        "configuration": {
+            "title": "Antigravity Remote Control",
+            "properties": {
+                "remote-control.tunnelMode": {
+                    "type": "string",
+                    "default": "quick",
+                    "enum": [
+                        "quick",
+                        "named",
+                        "tailscale"
+                    ],
+                    "enumDescriptions": [
+                        "Random URL, instant — no setup needed (uses Cloudflare Tunnel)",
+                        "Permanent URL via your custom domain (requires cloudflared config)",
+                        "Private tunnel via Tailscale — requires Tailscale installed and authenticated"
+                    ],
+                    "description": "Tunnel mode: 'quick' (random Cloudflare URL), 'named' (permanent custom domain via Cloudflare), or 'tailscale' (private Tailnet tunnel)."
+                },
+                "remote-control.tunnelName": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Tunnel name for named tunnel mode."
+                },
+                "remote-control.customDomain": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Custom domain for named tunnel (e.g. remote.yourdomain.com)."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "build": "node build.mjs",
+        "build:quick": "node build.mjs --skip-web --skip-proxy-install",
+        "package": "npx @vscode/vsce package --no-dependencies --allow-missing-repository --baseContentUrl . --baseImagesUrl ."
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.75.0",
+        "@types/node": "^22.0.0",
+        "@vscode/vsce": "^2.22.0",
+        "esbuild": "^0.20.0",
+        "typescript": "^5.7.0"
+    }
+}
